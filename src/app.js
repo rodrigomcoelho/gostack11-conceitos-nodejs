@@ -1,12 +1,17 @@
 const express = require('express');
 const cors = require('cors');
 
-const { uuid } = require('uuidv4');
+const { randomUUID } = require('crypto');
 
 const app = express();
 
 app.use(express.json());
 app.use(cors());
+// Express 5 leaves req.body undefined when there is no body to parse
+app.use((request, response, next) => {
+  request.body ??= {};
+  next();
+});
 
 const repositories = [];
 
@@ -18,7 +23,7 @@ app.post('/repositories', (request, response) => {
   const { title, url, techs } = request.body;
 
   const repository = {
-    id: uuid(),
+    id: randomUUID(),
     title,
     url,
     techs,
