@@ -1,6 +1,7 @@
 const request = require("supertest");
 const app = require("../app");
-const { isUuid } = require("uuidv4");
+
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
 describe("Projects", () => {
   it("should be able to create a new repository", async () => {
@@ -12,7 +13,7 @@ describe("Projects", () => {
         techs: ["Node", "Express", "TypeScript"]
       });
 
-    expect(isUuid(response.body.id)).toBe(true);
+    expect(response.body.id).toMatch(UUID);
 
     expect(response.body).toMatchObject({
       url: "https://github.com/Rocketseat/umbriel",
@@ -63,7 +64,7 @@ describe("Projects", () => {
         techs: ["React", "ReactNative", "TypeScript", "ContextApi"]
       });
 
-    expect(isUuid(response.body.id)).toBe(true);
+    expect(response.body.id).toMatch(UUID);
 
     expect(response.body).toMatchObject({
       url: "https://github.com/Rocketseat/unform",
